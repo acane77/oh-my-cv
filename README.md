@@ -9,6 +9,32 @@ Have fun: [ohmycv.app](https://ohmycv.app/)
 
 &nbsp;
 
+## Visual Studio Code
+
+Oh My CV! is also available as a VS Code extension built from this repository.
+Open a `.cv-json` file in the **Oh-My-CV** language mode or use **Oh My CV!: New
+Resume** from the Command Palette. Open the paginated preview to the side from
+the editor title. Website backups using `.cv-json` or the legacy `.json` format
+are also supported. Rename legacy backups to `.cv-json` to open their preview.
+
+Use Node.js 20 or later and pnpm 9.4.0 to build the extension.
+
+```sh
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm build:vscode
+pnpm package:vscode
+```
+
+Install the generated `.vsix` from the VS Code Extensions menu using
+**Install from VSIX…**. To debug locally, open the repository root in VS Code
+after installing dependencies. Select **Debug Oh My CV! Extension** in
+**Run and Debug** and press `F5`. VS Code builds the extension with source maps
+and opens an Extension Development Host window.
+
+See the [extension README](extension/README.md) for editing and export details.
+
+&nbsp;
+
 ## Important Notice
 
 - Highly recommend using **Chromium-based browsers**, e.g., [Chrome](https://www.google.com/chrome/) and [Microsoft Edge](https://www.microsoft.com/en-us/edge).

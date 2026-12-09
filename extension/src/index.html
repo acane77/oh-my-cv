@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src __WEBVIEW_SOURCE__; style-src __WEBVIEW_SOURCE__ 'unsafe-inline'; img-src __WEBVIEW_SOURCE__ data: https:; font-src __WEBVIEW_SOURCE__ data:; base-uri 'none'; form-action 'none';">
+    <title>Oh My CV! Preview</title>
+  </head>
+  <body>
+    <header class="toolbar">
+      <label hidden>Resume <select id="resume"></select></label>
+      <button id="export" disabled>Export Markdown</button>
+      <button id="pdf" disabled>Export PDF</button>
+      <button id="print" disabled>Export print-ready HTML</button>
+    </header>
+    <p id="status" role="status">Loading resume…</p>
+    <main id="preview-pane" aria-label="Resume preview" hidden>
+      <div id="preview-frame"><div id="resume-preview"></div></div>
+    </main>
+    <script type="module" src="./webview.ts"></script>
+  </body>
+</html>

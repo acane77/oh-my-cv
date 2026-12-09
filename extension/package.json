@@ -1,0 +1,93 @@
+{
+  "name": "oh-my-cv",
+  "displayName": "Oh My CV!",
+  "description": "Edit Markdown resumes with live, paginated previews.",
+  "version": "0.1.1",
+  "publisher": "ohmycv",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Renovamen/oh-my-cv.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other"],
+  "extensionKind": ["workspace"],
+  "main": "./dist/extension.cjs",
+  "contributes": {
+    "configuration": {
+      "title": "Oh My CV",
+      "properties": {
+        "ohmycv.weasyPrintPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Absolute path to the WeasyPrint executable used for PDF export. Leave empty to use the system installation."
+        }
+      }
+    },
+    "languages": [
+      {
+        "id": "oh-my-cv",
+        "aliases": ["Oh-My-CV"],
+        "extensions": [".cv-json"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "oh-my-cv",
+        "scopeName": "text.html.markdown.oh-my-cv",
+        "path": "./syntaxes/oh-my-cv.tmLanguage.json",
+        "embeddedLanguages": {
+          "meta.embedded.block.frontmatter.oh-my-cv": "yaml",
+          "meta.embedded.block.css": "css",
+          "meta.embedded.block.json.oh-my-cv": "json"
+        }
+      }
+    ],
+    "configurationDefaults": {
+      "[oh-my-cv]": {
+        "editor.wordWrap": "on"
+      }
+    },
+    "jsonValidation": [
+      {
+        "fileMatch": "*.cv-json",
+        "url": "./cv.schema.json"
+      }
+    ],
+    "customEditors": [
+      {
+        "viewType": "ohmycv.resume",
+        "displayName": "Oh My CV! Preview",
+        "selector": [{ "filenamePattern": "*.cv-json" }],
+        "priority": "option"
+      }
+    ],
+    "commands": [
+      {
+        "command": "ohmycv.newResume",
+        "title": "New Resume",
+        "category": "Oh My CV!"
+      },
+      {
+        "command": "ohmycv.openPreview",
+        "title": "Open Preview to the Side",
+        "category": "Oh My CV!",
+        "icon": "$(open-preview)",
+        "enablement": "editorLangId == oh-my-cv"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "ohmycv.openPreview",
+          "when": "editorLangId == oh-my-cv",
+          "group": "navigation"
+        }
+      ]
+    }
+  }
+}

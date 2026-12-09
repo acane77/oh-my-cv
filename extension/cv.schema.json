@@ -1,0 +1,158 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Oh My CV! Resume Backup",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "data"
+      ],
+      "properties": {
+        "version": {
+          "const": "v1"
+        },
+        "data": {
+          "type": "object",
+          "patternProperties": {
+            "^[0-9]+$": {
+              "$ref": "#/definitions/resumeV1"
+            }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "data"
+      ],
+      "properties": {
+        "version": {
+          "const": "v0"
+        },
+        "data": {
+          "$ref": "#/definitions/legacy"
+        }
+      }
+    },
+    {
+      "$ref": "#/definitions/legacy"
+    }
+  ],
+  "definitions": {
+    "font": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "fontFamily": {
+          "type": "string"
+        }
+      }
+    },
+    "styles": {
+      "type": "object",
+      "required": [
+        "paper",
+        "themeColor",
+        "fontSize",
+        "marginH",
+        "marginV",
+        "lineHeight",
+        "paragraphSpace"
+      ],
+      "properties": {
+        "paper": {
+          "enum": [
+            "A4",
+            "letter"
+          ]
+        },
+        "themeColor": {
+          "type": "string"
+        },
+        "fontEN": {
+          "$ref": "#/definitions/font"
+        },
+        "fontCJK": {
+          "$ref": "#/definitions/font"
+        },
+        "fontSize": {
+          "type": "number"
+        },
+        "marginH": {
+          "type": "number"
+        },
+        "marginV": {
+          "type": "number"
+        },
+        "lineHeight": {
+          "type": "number"
+        },
+        "paragraphSpace": {
+          "type": "number"
+        }
+      }
+    },
+    "resume": {
+      "type": "object",
+      "required": [
+        "name",
+        "markdown",
+        "css",
+        "styles"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "markdown": {
+          "type": "string"
+        },
+        "css": {
+          "type": "string"
+        },
+        "styles": {
+          "$ref": "#/definitions/styles"
+        }
+      }
+    },
+    "resumeV1": {
+      "allOf": [
+        {
+          "$ref": "#/definitions/resume"
+        },
+        {
+          "required": [
+            "created_at",
+            "updated_at"
+          ],
+          "properties": {
+            "created_at": {
+              "type": "string"
+            },
+            "updated_at": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "legacy": {
+      "type": "object",
+      "patternProperties": {
+        "^[0-9]+$": {
+          "$ref": "#/definitions/resume"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

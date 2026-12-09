@@ -1,0 +1,20 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build Oh My CV! Extension for Debugging",
+      "type": "shell",
+      "command": "pnpm",
+      "args": ["build:vscode", "--debug"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "osx": {
+        "options": {
+          "env": {
+            "PATH": "${workspaceFolder}/node_modules/.bin:${workspaceFolder}/node_modules/.pnpm-cli/bin:${env:PATH}"
+          }
+        }
+      },
+      "problemMatcher": []
+    }
+  ]
+}

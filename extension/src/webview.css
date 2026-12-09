@@ -1,0 +1,140 @@
+:root {
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  color: var(--vscode-foreground);
+  background: var(--vscode-editor-background);
+  font: var(--vscode-font-size) var(--vscode-font-family);
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+button,
+select {
+  color: var(--vscode-input-foreground);
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border, var(--vscode-panel-border, transparent));
+  border-radius: 3px;
+  font: inherit;
+  padding: 5px 8px;
+}
+
+button {
+  color: var(--vscode-button-secondaryForeground);
+  background: var(--vscode-button-secondaryBackground);
+  cursor: pointer;
+}
+
+button:hover,
+button[aria-pressed="true"] {
+  background: var(--vscode-button-secondaryHoverBackground);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+  outline-offset: 1px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--vscode-panel-border);
+}
+
+.toolbar select {
+  max-width: 200px;
+}
+
+#status {
+  margin: 12px;
+}
+
+#preview-pane {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px;
+  background: var(--vscode-sideBar-background);
+}
+
+#preview-frame {
+  display: grid;
+  justify-content: center;
+}
+
+#resume-preview {
+  color: #171717;
+  line-height: 1.4;
+}
+
+#resume-preview h1,
+#resume-preview h2,
+#resume-preview h3,
+#resume-preview ul,
+#resume-preview ol,
+#resume-preview dd {
+  margin: 0;
+}
+
+#resume-preview.measuring {
+  position: absolute;
+  inset: 0 auto auto -100000px;
+  visibility: hidden;
+}
+
+#resume-preview [data-scope="vue-smart-pages"][data-part="page"] {
+  margin: 0 auto 10px;
+  background: #fff;
+  overflow: hidden;
+}
+
+#resume-preview img.iconify {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  #resume-preview {
+    margin: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #resume-preview [data-scope="vue-smart-pages"][data-part="page"] {
+    margin: 0;
+    height: 100vh !important;
+    break-inside: avoid;
+  }
+
+  #resume-preview [data-scope="vue-smart-pages"][data-part="page"] + [data-part="page"] {
+    break-before: page;
+  }
+}

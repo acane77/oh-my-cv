@@ -1,4 +1,4 @@
-import type { ValidVersion } from "~/composables/constant";
+import { useConstant, type ValidVersion } from "~/composables/constant";
 import type { StorageJsonData, DbResumeEmpty } from "./db";
 
 export type StorageJsonDataV0 = {

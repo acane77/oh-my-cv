@@ -17,12 +17,13 @@
 <script lang="ts" setup>
 import { useShortcuts } from "@ohmycv/vue-shortcuts";
 import { useFileDialog, readFile } from "@renovamen/utils";
+import { CV_FILE_EXTENSION } from "~/utils/storage/file";
 
 const emits = defineEmits<{
   (e: "update"): void;
 }>();
 
-const { open, onChange } = useFileDialog(".json");
+const { open, onChange } = useFileDialog(`${CV_FILE_EXTENSION},.json`);
 
 onChange(async (file) => {
   const content = await readFile(file);

@@ -1,5 +1,6 @@
 import { downloadFile } from "@renovamen/utils";
 import type { ValidVersion } from "~/composables/constant";
+import { CV_FILE_EXTENSION } from "./file";
 import { LocalForageDbService } from "./localForage";
 import { setResume, IsValid } from "./utils";
 import { MigrateService } from "./migrate";
@@ -154,7 +155,7 @@ export class StorageService {
       data
     };
 
-    downloadFile("ohmycv_data.json", JSON.stringify(json));
+    downloadFile(`ohmycv_data${CV_FILE_EXTENSION}`, JSON.stringify(json, null, 2));
   }
 
   /**

@@ -1,0 +1,81 @@
+{
+  "name": "Oh-My-CV",
+  "scopeName": "text.html.markdown.oh-my-cv",
+  "patterns": [
+    { "include": "#json-backup" },
+    { "include": "#front-matter" },
+    { "include": "text.html.markdown" }
+  ],
+  "injections": {
+    "L:meta.embedded.block.frontmatter.oh-my-cv - meta.embedded.block.css - comment - string": {
+      "patterns": [{ "include": "#css-front-matter" }]
+    },
+    "L:text.html.markdown.oh-my-cv - comment - markup.raw - meta.embedded": {
+      "patterns": [
+        {
+          "name": "meta.link.reference.oh-my-cv",
+          "match": "(?<!\\\\)(\\[~)((?:\\\\.|[^\\]\\\\\\r\\n])+)(\\])(:)?",
+          "captures": {
+            "1": { "name": "punctuation.definition.link.begin.markdown" },
+            "2": { "name": "constant.other.reference.link.markdown" },
+            "3": { "name": "punctuation.definition.link.end.markdown" },
+            "4": { "name": "punctuation.separator.key-value.oh-my-cv" }
+          }
+        },
+        {
+          "name": "keyword.control.oh-my-cv",
+          "match": "^[ \\t]{0,3}(?:\\\\newpage\\b|\\\\\\\\\\[[^\\]\\r\\n]+\\])"
+        },
+        {
+          "name": "markup.math.block.markdown",
+          "begin": "^[ \\t]{0,3}(\\$\\$)",
+          "end": "(\\$\\$)",
+          "beginCaptures": { "1": { "name": "punctuation.definition.math.begin.markdown" } },
+          "endCaptures": { "1": { "name": "punctuation.definition.math.end.markdown" } },
+          "patterns": [{ "include": "#math-command" }]
+        },
+        {
+          "name": "markup.math.inline.markdown",
+          "begin": "(?<![\\\\$])(\\$)(?![\\s$])(?=(?:\\\\.|[^$\\\\\\r\\n])+\\$)",
+          "end": "(?<!\\\\)(\\$)|$",
+          "beginCaptures": { "1": { "name": "punctuation.definition.math.begin.markdown" } },
+          "endCaptures": { "1": { "name": "punctuation.definition.math.end.markdown" } },
+          "patterns": [{ "include": "#math-command" }]
+        }
+      ]
+    }
+  },
+  "repository": {
+    "json-backup": {
+      "name": "meta.embedded.block.json.oh-my-cv",
+      "begin": "\\A[ \\t]*(?=\\{)",
+      "end": "(?!)",
+      "patterns": [{ "include": "source.json" }]
+    },
+    "front-matter": {
+      "begin": "\\A\\x{FEFF}?(---|= yaml =)[ \\t]*$",
+      "end": "^(?:\\1|\\.\\.\\.)[ \\t]*$",
+      "beginCaptures": { "0": { "name": "punctuation.definition.begin.frontmatter.oh-my-cv" } },
+      "endCaptures": { "0": { "name": "punctuation.definition.end.frontmatter.oh-my-cv" } },
+      "contentName": "meta.embedded.block.frontmatter.oh-my-cv",
+      "patterns": [
+        { "include": "#css-front-matter" },
+        { "include": "source.yaml" }
+      ]
+    },
+    "css-front-matter": {
+      "begin": "^(css)(:)[ \\t]*[|>][+-]?[ \\t]*$",
+      "end": "^(?=\\S)",
+      "beginCaptures": {
+        "1": { "name": "entity.name.tag.yaml" },
+        "2": { "name": "punctuation.separator.key-value.mapping.yaml" }
+      },
+      "contentName": "meta.embedded.block.css",
+      "patterns": [{ "include": "source.css" }]
+    },
+    "math-command": {
+      "name": "support.function.math.tex",
+      "match": "\\\\(?:[a-zA-Z]+|.)"
+    }
+  }
+}

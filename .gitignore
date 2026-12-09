@@ -16,9 +16,15 @@ logs
 # Misc
 .DS_Store
 .idea
-.vscode
+.vscode/*
+!/.vscode/launch.json
+!/.vscode/tasks.json
 
 # Local env files
 .env
 .env.*
 !.env.example
+
+# VS Code extension packaging
+/extension/LICENSE
+/extension/*.vsix
