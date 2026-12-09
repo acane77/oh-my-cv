@@ -12,11 +12,45 @@
       <button id="export" disabled>Export Markdown</button>
       <button id="pdf" disabled>Export PDF</button>
       <button id="print" disabled>Export print-ready HTML</button>
+      <button id="layout-toggle" type="button" aria-controls="layout-dock" aria-expanded="false" disabled>⚙ Layout</button>
     </header>
     <p id="status" role="status">Loading resume…</p>
-    <main id="preview-pane" aria-label="Resume preview" hidden>
-      <div id="preview-frame"><div id="resume-preview"></div></div>
-    </main>
+    <div id="preview-workspace" hidden>
+      <main id="preview-pane" aria-label="Resume preview">
+        <div id="preview-frame"><div id="resume-preview"></div></div>
+      </main>
+      <aside id="layout-dock" aria-labelledby="layout-title" hidden>
+        <header class="dock-heading">
+          <h2 id="layout-title">Resume layout</h2>
+          <button id="layout-close" type="button" aria-label="Collapse layout settings">×</button>
+        </header>
+        <section class="dock-section">
+          <label for="paper-size">Paper size</label>
+          <select id="paper-size"></select>
+        </section>
+        <section class="dock-section">
+          <h3>Theme color</h3>
+          <div id="theme-presets" class="theme-presets" aria-label="Theme color presets"></div>
+          <div class="theme-custom">
+            <input id="theme-picker" type="color" aria-label="Choose a custom theme color">
+            <input id="theme-hex" type="text" aria-label="Theme color in hex" maxlength="7" spellcheck="false">
+          </div>
+        </section>
+        <section class="dock-section">
+          <h3>Fonts</h3>
+          <label for="font-cjk">Chinese, Japanese and Korean</label>
+          <input id="font-cjk" type="text" list="font-cjk-options" autocomplete="off" spellcheck="false">
+          <datalist id="font-cjk-options"></datalist>
+          <label for="font-en">Latin</label>
+          <input id="font-en" type="text" list="font-en-options" autocomplete="off" spellcheck="false">
+          <datalist id="font-en-options"></datalist>
+        </section>
+        <section class="dock-section" id="font-size-settings"></section>
+        <section class="dock-section" id="margin-settings"><h3>Page margins</h3></section>
+        <section class="dock-section" id="paragraph-settings"></section>
+        <section class="dock-section" id="line-settings"></section>
+      </aside>
+    </div>
     <script type="module" src="./webview.ts"></script>
   </body>
 </html>

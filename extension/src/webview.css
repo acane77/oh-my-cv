@@ -22,7 +22,8 @@ body {
 }
 
 button,
-select {
+select,
+input {
   color: var(--vscode-input-foreground);
   background: var(--vscode-input-background);
   border: 1px solid var(--vscode-input-border, var(--vscode-panel-border, transparent));
@@ -68,16 +69,132 @@ button:disabled {
   max-width: 200px;
 }
 
+#layout-toggle {
+  margin-inline-start: auto;
+}
+
 #status {
   margin: 12px;
 }
 
-#preview-pane {
+#preview-workspace {
+  --dock-width: 288px;
+  position: relative;
   flex: 1;
   min-height: 0;
+  display: flex;
+}
+
+#preview-pane {
+  flex: 1;
+  min-width: 0;
   overflow: auto;
   padding: 12px;
   background: var(--vscode-sideBar-background);
+}
+
+#layout-dock {
+  position: absolute;
+  z-index: 1;
+  inset: 8px 8px 8px auto;
+  width: min(var(--dock-width), calc(100% - 16px));
+  overflow: auto;
+  padding: 0 14px;
+  border: 1px solid var(--vscode-panel-border, var(--vscode-widget-border, transparent));
+  border-radius: 8px;
+  background: var(--vscode-editorWidget-background, var(--vscode-editor-background));
+  color: var(--vscode-editorWidget-foreground, var(--vscode-foreground));
+  box-shadow: 0 4px 16px var(--vscode-widget-shadow);
+}
+
+@media (min-width: 620px) {
+  #preview-workspace[data-dock-open] {
+    padding-inline-end: calc(var(--dock-width) + 16px);
+  }
+}
+
+.dock-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  background: inherit;
+  background-color: var(--vscode-editorWidget-background, var(--vscode-editor-background));
+}
+
+.dock-heading h2,
+.dock-section h3 {
+  margin: 0;
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.dock-section {
+  display: grid;
+  gap: 8px;
+  padding: 14px 0;
+  border-top: 1px solid var(--vscode-panel-border, var(--vscode-widget-border, transparent));
+}
+
+.dock-section > input,
+.dock-section > select {
+  width: 100%;
+}
+
+.theme-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.theme-presets button {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+}
+
+.theme-presets button[aria-pressed="true"]::after {
+  content: "✓";
+  color: white;
+  text-shadow: 0 1px 2px black;
+}
+
+.theme-custom {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 8px;
+}
+
+.theme-custom input {
+  width: 100%;
+  min-width: 0;
+}
+
+.theme-custom input[type="color"] {
+  height: 100%;
+  padding: 2px;
+}
+
+.dock-range > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dock-range input {
+  width: 100%;
+  margin: 6px 0 2px;
+  padding: 0;
+  accent-color: var(--vscode-focusBorder);
+}
+
+.dock-range output,
+.dock-range > div:last-child {
+  color: var(--vscode-descriptionForeground);
+  font-variant-numeric: tabular-nums;
 }
 
 #preview-frame {

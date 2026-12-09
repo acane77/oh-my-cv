@@ -8,11 +8,14 @@ import { dynamicCssService } from "~/utils/css";
 import { markdownService } from "~/utils/markdown";
 import type { StorageJsonData } from "~/utils/storage/db";
 import { previewStyles } from "./format";
+import { layoutDock } from "./layout-dock";
+
+type PreviewState = { selected?: string; layoutOpen?: boolean };
 
 declare function acquireVsCodeApi(): {
   postMessage(message: unknown): void;
-  getState(): { selected?: string } | undefined;
-  setState(state: { selected: string }): void;
+  getState(): PreviewState | undefined;
+  setState(state: PreviewState): void;
 };
 
 type Snapshot = {
@@ -33,9 +36,11 @@ const pdf = element<HTMLButtonElement>("pdf");
 const print = element<HTMLButtonElement>("print");
 const preview = element("resume-preview");
 const pane = element("preview-pane");
+const workspace = element("preview-workspace");
 
 let data: StorageJsonData = {};
 let selected = vscode.getState()?.selected ?? "";
+let layoutOpen = vscode.getState()?.layoutOpen ?? false;
 let version = 0;
 
 window.addEventListener("message", ({ data: message }: MessageEvent<Snapshot>) => {
@@ -50,7 +55,7 @@ window.addEventListener("message", ({ data: message }: MessageEvent<Snapshot>) =
   resume.parentElement!.hidden = ids.length < 2;
 
   const current = data[selected];
-  pane.hidden = exportMarkdown.disabled = pdf.disabled = print.disabled = !current;
+  workspace.hidden = exportMarkdown.disabled = pdf.disabled = print.disabled = !current;
   status.textContent = message.error ?? (current ? "" : "This file contains no resumes.");
   status.hidden = !status.textContent;
   updatePreview();
@@ -59,12 +64,23 @@ window.addEventListener("message", ({ data: message }: MessageEvent<Snapshot>) =
 function updatePreview() {
   const current = data[selected];
   if (current) {
-    vscode.setState({ selected });
-    queuePreview(current.markdown, current.css, previewStyles(current.styles));
+    const styles = previewStyles(current.styles);
+    layout.show(styles);
+    vscode.setState({ selected, layoutOpen });
+    queuePreview(current.markdown, current.css, styles);
   } else {
+    layout.show();
     renderKey = undefined;
     cancelAnimationFrame(frame);
     preview.replaceChildren();
+  }
+}
+
+function previewStyle<K extends keyof ResumeStyles>(key: K, value: ResumeStyles[K]) {
+  const current = data[selected];
+  if (current) {
+    const styles = { ...previewStyles(current.styles), [key]: value };
+    queuePreview(current.markdown, current.css, styles);
   }
 }
 
@@ -212,5 +228,19 @@ async function exportPreview(type: "exportPrint" | "exportPdf") {
 
 print.addEventListener("click", () => void exportPreview("exportPrint"));
 pdf.addEventListener("click", () => void exportPreview("exportPdf"));
+
+const layout = layoutDock({
+  preview: previewStyle,
+  commit(key, value) {
+    if (!data[selected]) return;
+    previewStyle(key, value);
+    vscode.postMessage({ type: "setStyle", id: selected, key, value });
+  },
+  setOpen(open) {
+    layoutOpen = open;
+    vscode.setState({ selected, layoutOpen });
+  }
+});
+layout.open(layoutOpen);
 
 vscode.postMessage({ type: "ready" });

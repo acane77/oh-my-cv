@@ -16,7 +16,11 @@ const frontMatterParser = new FrontMatterParser<{
 
 export const defaultMarkdown = DEFAULT.MD_CONTENT;
 
-function validStyle(key: keyof ResumeStyles, value: unknown) {
+export function isStyleSetting(key: unknown): key is keyof ResumeStyles {
+  return typeof key === "string" && Object.hasOwn(DEFAULT.STYLES, key);
+}
+
+export function validStyle(key: keyof ResumeStyles, value: unknown) {
   switch (key) {
     case "paper":
       return typeof value === "string" && Object.hasOwn(PAPER.SIZES, value);
@@ -41,7 +45,7 @@ export function previewStyles(styles?: Partial<ResumeStyles>): ResumeStyles {
 }
 
 export async function readCv(text: string): Promise<StorageJson> {
-  if (!text.trimStart().startsWith("{")) return readMarkdownCv(text);
+  if (!isJsonBackup(text)) return readMarkdownCv(text);
 
   let json: unknown;
   try {
@@ -58,6 +62,10 @@ export async function readCv(text: string): Promise<StorageJson> {
 
   const migrated = await new MigrateService(parsed.version).migrate(parsed.data);
   return { version: migrated.to, data: migrated.data };
+}
+
+export function isJsonBackup(text: string) {
+  return text.trimStart().startsWith("{");
 }
 
 function readMarkdownCv(text: string): StorageJson {

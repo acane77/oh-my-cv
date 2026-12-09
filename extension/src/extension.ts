@@ -3,6 +3,7 @@ import * as vscode from "vscode";
 import { CV_FILE_EXTENSION } from "~/utils/storage/file";
 import { defaultMarkdown, readCv } from "./format";
 import { inlinePdfImages, pdfPrintStyles, renderPdf } from "./pdf";
+import { styleEdit } from "./style-edit";
 
 const viewType = "ohmycv.resume";
 const printMimeTypes: Record<string, string> = {
@@ -62,12 +63,12 @@ class ResumePreview implements vscode.CustomTextEditorProvider {
     const { webview } = panel;
     webview.options = { enableScripts: true, localResourceRoots: [assets] };
 
-    const sendDocument = async () => {
+    const sendDocument = async (error?: string) => {
       const version = document.version;
       try {
         const { data } = await readCv(document.getText());
         if (version === document.version) {
-          await webview.postMessage({ type: "document", data, version });
+          await webview.postMessage({ type: "document", data, version, error });
         }
       } catch (cause) {
         if (version === document.version) {
@@ -87,6 +88,20 @@ class ResumePreview implements vscode.CustomTextEditorProvider {
           case "ready":
             await sendDocument();
             break;
+          case "setStyle": {
+            try {
+              const version = document.version;
+              const eol = document.eol === vscode.EndOfLine.CRLF ? "\r\n" : "\n";
+              const { start, end, contents } = await styleEdit(document.getText(), message.id, message.key, message.value, eol);
+              if (version !== document.version) throw new Error("The resume changed. Try applying the setting again.");
+              const edit = new vscode.WorkspaceEdit();
+              edit.replace(document.uri, new vscode.Range(document.positionAt(start), document.positionAt(end)), contents);
+              if (!(await vscode.workspace.applyEdit(edit))) throw new Error("Could not apply the layout setting.");
+            } catch (error) {
+              await sendDocument(error instanceof Error ? error.message : String(error));
+            }
+            break;
+          }
           case "openLink": {
             const href = String(message.href);
             if (/^(https?:\/\/|mailto:)/i.test(href)) {

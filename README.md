@@ -23,9 +23,12 @@ Use Node.js 20 or later and pnpm 9.4.0 to build the extension.
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
-pnpm build:vscode
 pnpm package:vscode
 ```
+
+The packaging command builds the extension and writes
+`extension/oh-my-cv-<version>.vsix`. To choose another location, run
+`pnpm package:vscode --out ./dist/oh-my-cv.vsix`.
 
 Install the generated `.vsix` from the VS Code Extensions menu using
 **Install from VSIX…**. To debug locally, open the repository root in VS Code

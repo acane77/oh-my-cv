@@ -7,7 +7,7 @@
   "scripts": {
     "build": "pnpm --filter=site build",
     "build:vscode": "pnpm --filter=site build:vscode",
-    "package:vscode": "pnpm build:vscode && cd extension && pnpm dlx @vscode/vsce package --no-dependencies",
+    "package:vscode": "node site/scripts/package-vscode.mjs",
     "build:pkg": "pnpm -r --stream build:pkg",
     "build-fast:pkg": "pnpm -r --stream build-fast:pkg",
     "dev": "pnpm --filter=site dev",

@@ -6,6 +6,13 @@ Use **Oh My CV!: Open Preview to the Side** from the editor title or Command
 Palette to see the paginated preview update as you type. Use VS Code's regular
 save shortcut to save your file.
 
+Open **Layout** in the preview to adjust paper size, theme color, fonts, font
+size, both margins, paragraph spacing, and line spacing. The floating dock
+writes changes into the open resume and uses them in the next export. Use
+VS Code's save shortcut to keep the changes. Bundled fonts work out of the box.
+Other font families need to be available in the preview and on the machine
+running the PDF renderer.
+
 New resumes use Markdown with optional YAML front matter. Add a `css: |` block
 in the front matter to extend the default CSS, or set layout options such as
 `paper` and `fontSize` under `styles`. The language highlights Markdown, YAML,
