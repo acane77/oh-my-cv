@@ -11,6 +11,8 @@ Have fun: [ohmycv.app](https://ohmycv.app/)
 
 ## Visual Studio Code
 
+![VS Code plugin](docs/images/image.png)
+
 Oh My CV! is also available as a VS Code extension built from this repository.
 Open a `.cv-json` file in the **Oh-My-CV** language mode or use **Oh My CV!: New
 Resume** from the Command Palette. Open the paginated preview to the side from
